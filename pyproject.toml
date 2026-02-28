@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-pdf-compressor"
+version = "1.0.0"
+description = "基于内容感知的智能PDF压缩工具"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "AutoPDF Team", email = "team@autopdf.example.com"}
+]
+keywords = ["pdf", "compression", "compressor", "smart", "adaptive"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+ OSI Approved :: MIT    "License :: License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pymupdf>=1.23.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+pdf-compress = "pdf_compressor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ZhaoPengpeng1116/auto-pdf-compressor"
+Documentation = "https://ZhaoPengpeng1116.github.io/auto-pdf-compressor"
+Repository = "https://github.com/ZhaoPengpeng1116/auto-pdf-compressor"
+Issues = "https://github.com/ZhaoPengpeng1116/auto-pdf-compressor/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=src --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
